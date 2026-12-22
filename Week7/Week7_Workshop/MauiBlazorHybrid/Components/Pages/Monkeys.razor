@@ -1,0 +1,120 @@
+@page "/monkeys"
+
+<h1>Monkeys</h1>
+
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <div class="row">
+        @* TODO: @foreach loop that renders one card per monkey *@
+        @foreach (var monkey in monkeys)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <img src="@monkey.Image" class="card-img-top" alt="@monkey.Name">
+                    <div class="card-body">
+                        <h5 class="card-title">@monkey.Name</h5>
+                        <p class="card-text">Usually Found In: @monkey.Location</p>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+}
+
+@code {
+    // TODO: the Monkey class, then List<Monkey> with the three entries above
+    public class Monkey
+    {
+        public string Name {get; set;} = "";
+        public string Location{get; set;} = "";
+        public string Image{get; set;} = "";
+    }
+
+    private List<Monkey> monkeys= [];
+    @* private List<Monkey> monkeys = new()
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        },
+        new Monkey
+        {
+            Name = "Squirrel Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/saimiri.jpg"
+        },
+        new Monkey
+        {
+            Name = "Golden Lion Tamarin",
+            Location = "Brazil",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/tamarin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Howler Monkey",
+            Location = "South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/alouatta.jpg"
+        },
+        new Monkey
+        {
+            Name = "Japanese Macaque",
+            Location = "Japan",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/macasa.jpg"
+        },
+        new Monkey
+        {
+            Name = "Mandrill",
+            Location = "Southern Cameroon, Gabon, and Congo",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/mandrill.jpg"
+        },
+        new Monkey
+        {
+            Name = "Proboscis Monkey",
+            Location = "Borneo",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/borneo.jpg"
+        },
+        new Monkey
+        {
+            Name = "Sebastian",
+            Location = "Seattle",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/sebastian.jpg"
+        },
+        new Monkey
+        {
+            Name = "Henry",
+            Location = "Phoenix",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg"
+        },
+        new Monkey
+        {
+            Name = "Red-shanked douc",
+            Location = "Vietnam",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/douc.jpg"
+        },
+        new Monkey
+        {
+            Name = "Mooch",
+            Location = "Seattle",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/Mooch.PNG"
+        }
+    }; *@
+}
